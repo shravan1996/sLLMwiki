@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# bin/process — detect and extract new sources for ingestion.
+#
+# Modes:
+#   --report   Print pending files to stdout (default; used by SessionStart hook)
+#   --extract  Convert pending .docx/.pdf/.md/.txt into .cache/extracted/
+#   --list     Print just the relative paths, one per line
+#
+# A "pending" file is anything under raw/ (except raw/assets/ and .gitkeep)
+# that does not yet have a corresponding wiki/sources/<slug>.md page.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+RAW="$ROOT/raw"
+WIKI_SOURCES="$ROOT/wiki/sources"
+CACHE="$ROOT/.cache/extracted"
+mkdir -p "$CACHE"
+
+slug() {
+  basename "$1" \
+    | sed -E 's/\.[^.]+$//' \
+    | tr '[:upper:]' '[:lower:]' \
+    | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g'
+}
+
+pending=()
+while IFS= read -r f; do
+  rel="${f#$ROOT/}"
+  s=$(slug "$f")
+  if [[ ! -f "$WIKI_SOURCES/$s.md" ]]; then
+    pending+=("$rel")
+  fi
+done < <(find "$RAW" -type f \
+  \! -name '.gitkeep' \
+  \! -name '.DS_Store' \
+  \! -name '*.tmp' \
+  \! -path "$RAW/assets/*" \
+  2>/dev/null | sort)
+
+mode="${1:---report}"
+
+case "$mode" in
+  --report)
+    if [[ ${#pending[@]} -eq 0 ]]; then
+      echo "WIKI STATUS: up to date — no pending sources in raw/."
+    else
+      echo "WIKI STATUS: PENDING (${#pending[@]} new file(s)) — auto-ingest per CLAUDE.md §3."
+      printf '  - %s\n' "${pending[@]}"
+    fi
+    ;;
+  --list)
+    printf '%s\n' "${pending[@]:-}"
+    ;;
+  --extract)
+    if [[ ${#pending[@]} -eq 0 ]]; then
+      echo "Nothing to extract."
+      exit 0
+    fi
+    for rel in "${pending[@]}"; do
+      src="$ROOT/$rel"
+      s=$(slug "$src")
+      out="$CACHE/$s.txt"
+      if [[ -f "$out" ]]; then
+        echo "cached:    $rel"
+        continue
+      fi
+      case "$src" in
+        *.docx|*.doc)
+          textutil -convert txt -output "$out" "$src" 2>/dev/null \
+            && echo "extracted: $rel -> .cache/extracted/$s.txt" \
+            || echo "FAILED:    $rel (textutil error)"
+          ;;
+        *.pdf)
+          if command -v pdftotext >/dev/null 2>&1; then
+            pdftotext -layout "$src" "$out" \
+              && echo "extracted: $rel -> .cache/extracted/$s.txt"
+          else
+            echo "SKIPPED:   $rel (install pdftotext via 'brew install poppler')"
+          fi
+          ;;
+        *.md|*.txt)
+          cp "$src" "$out"
+          echo "copied:    $rel -> .cache/extracted/$s.txt"
+          ;;
+        *)
+          echo "SKIPPED:   $rel (unsupported extension)"
+          ;;
+      esac
+    done
+    ;;
+  *)
+    echo "Usage: $0 [--report|--extract|--list]" >&2
+    exit 2
+    ;;
+esac

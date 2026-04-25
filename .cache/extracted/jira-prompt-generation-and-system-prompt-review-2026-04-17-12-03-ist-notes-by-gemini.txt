@@ -1,0 +1,39 @@
+📝 Notes
+Apr 17, 2026
+JIRA prompt generation and system prompt review
+Invited Arpan Shah Shashank Tiwari Shravan Pendem
+Attachments JIRA prompt generation and system prompt review
+
+
+Summary
+Meeting discussions finalized Jira synthetic prompt strategies and prioritized agent development for quality assurance via batching.  Jira System Prompt Strategy Team members transitioned from single-run generation to batching 1,000 synthetic prompts to ensure quality. Requirements now emphasize tool executability and natural language output constraints.  Duplication Management Development Developers will implement semantic ranking to eliminate duplicate prompts. The team prioritized building the Jira agent over other research tasks to accelerate progress.  Validation And Scaling Plan The team decided to generate 100 sample prompts by Monday for immediate validation. Parallel development continues for complex Notion and Excel tool data.
+
+
+Next steps
+	•	[Shanmukha Kowshik, Vijay] Build Agent: Develop the synthetic prompt generation agent immediately. Aim to generate 100 samples by end of day for validation.
+	•	[Shanmukha Kowshik] Create System Prompt: Create an updated system prompt based on existing material. Share the new version for testing and review.
+	•	[Arpan Shah] Share Documentation: Share the complete instruction document including guidelines and quality checklists with Shanmukha Kowshik.
+	•	[Arpan Shah] Create Checklist: Create a generalized checklist for synthetic prompts. Ensure it is independent of Jira specifics.
+	•	[Shanmukha Kowshik] Review Trajectories: Review the six remaining completed trajectories for previous prompts.
+	•	[Shanmukha Kowshik] Update Notion Prompts: Review and share the new, complex Notion prompts after completion.
+	•	[Shravan Pendem] Inform JP: Inform JP that the team is prioritizing Jira project development today. Confirm SFT agentic traces research shifts to Monday.
+	•	[Shravan Pendem, Arpan Shah, Salony, Morgan] Setup Platform: Set up the validation platform in the afternoon. Coordinate setup to enable prompt validation immediately upon sample readiness.
+	•	[Shravan Pendem] Schedule Meeting: Schedule a small checkup meeting around 4:30 PM. Review current progress on Jira synthetic prompts.
+
+
+Details
+	•	Initial Introductions and Meeting Purpose: Shravan Pendem introduced themself, noting they recently joined Dean and work with JP and Pankage on projects concerning agent and tool use cases. The stated purpose of the call was for the finalization of the Jira synthetic prompt system prompt review. Shashank Tiwari initially confirmed they were previously involved in the pipeline but that Shanmukha Kowshik has now taken over this work, making Shashank Tiwari not directly involved.
+	•	Team Structure and Project Status: Shashank Tiwari and Shravan Pendem both work under JP, with Shashank Tiwari stating they work with RL environments and joined Deken approximately 7 months prior. They indicated that the team is closing work on the tool use agent and is shifting focus toward computer use or coding agents, with research underway and plans to start development next week.
+	•	Synthetic Prompt Generation Strategy: Arpan Shah and Shravan Pendem agreed that instead of generating 1,000 synthetic prompts in a single go for the Jira project, they should proceed in batches to ensure quality. Generating prompts in smaller batches and reviewing them in parallel will provide insight into the quality produced by the system prompt, allowing for necessary refinements to the system prompt if the generated prompts are not meeting standards.
+	•	Review of System Prompts for Jira: Arpan Shah presented two system prompts; the first was created by Shashank Tiwari and used initially but generated prompts with ambiguities and less variety in operations (mostly validation types). Arpan Shah then introduced a newer system prompt, created based on requirements for the AIET prompt, which emphasizes factors like grounding to CD data, tool executability, minimum tool usage, natural language, avoidance of IDs, and clear intent.
+	•	System Prompt Refinement and Constraints: Shravan Pendem suggested refining the output format constraints of the system prompt to include parameters regarding prompt length, as a typical user prompt is not a long paragraph. Other criteria for the system prompt included multi-turn capability with follow-up expectations, avoiding duplicate prompts, and ensuring the output is a final exact user prompt without explanations, tool mapping, reasoning, or bullet points.
+	•	Duplication Management and Agent Development: Shanmukha Kowshik was introduced to the discussion, and the primary tasks for the Jira project were confirmed as finalizing the system prompt and generating approximately 1,000 synthetic prompts. To address the issue of duplicate synthetic prompts, Shravan Pendem relayed a suggestion from JP to use reranking for easy elimination of repeating prompts. Shanmukha Kowshik confirmed they and Vijay are already building an agent that includes semantic ranking and elimination to handle duplicate prompts across all tools and servers.
+	•	Project Scope and Database Concerns: The Jira project is part of a larger initiative to generate samples for multiple tools, including Excel and Notion, for a specific company. Shanmukha Kowshik noted that the current database, which has around 100 tools and 10 unique posits, may not be sufficient to generate the required range of 1,000 to 2,000 unique prompts for Jira without repetitions.
+	•	Agent Development Timeline and Prioritization: Shanmukha Kowshik estimated that building the prompt generation agent would take roughly one to two days, with an initial version potentially available by the end of Monday. To accelerate the timeline, Shravan Pendem asked to prioritize the Jira agent development over the research for agentic traces of SFT data, which Shanmukha Kowshik agreed to shift to Monday after confirming the prioritization with JP.
+	•	Sample Generation and Validation Plan: The team decided to generate 100 sample synthetic prompts first to allow for early quality review and feedback. Shanmukha Kowshik estimated they would be able to deliver these initial 100 samples by Monday. Shanmukha Kowshik, Arpan Shah, and Shravan Pendem planned to set up a platform in the afternoon with Salony and Morgan to immediately validate the generated prompts.
+	•	Notion Prompts Status and Workload: Arpan Shah raised a question about the status of Notion prompts, noting that the five existing trajectories are simple, which might be insufficient for the client. Due to resource constraints, with only one person available for Notion, Excel, and data tasks, they decided to continue working on complex Notion prompts in parallel to the urgent Jira validation.
+	•	Meeting Follow-up: Shanmukha Kowshik and Arpan Shah agreed to share the initial version of the system prompt for review and confirmed a follow-up meeting around 4:30 PM to check on the status of the work.
+
+
+You should review Gemini's notes to make sure they're accurate. Get tips and learn how Gemini takes notes
+How is the quality of these specific notes? Take a short survey to let us know your feedback, including how helpful the notes were for your needs.

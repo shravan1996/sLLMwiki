@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# bin/ingest — non-interactive batch ingest for cron / fswatch / manual trigger.
+#
+# Detects pending files in raw/, extracts them, and invokes a headless Claude
+# Code session to run the auto-ingest workflow per CLAUDE.md §3.
+#
+# Usage:
+#   bin/ingest                # process whatever's pending, exit
+#   bin/ingest --dry-run      # show what would be processed
+#
+# Requires:
+#   - claude (Claude Code CLI) on PATH
+#   - bin/process
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+if [[ "${1:-}" == "--dry-run" ]]; then
+  exec bash bin/process --report
+fi
+
+# Extract first so Claude doesn't have to.
+bash bin/process --extract
+
+# If nothing pending, exit clean.
+PENDING=$(bash bin/process --list)
+if [[ -z "$PENDING" ]]; then
+  echo "Nothing to ingest."
+  exit 0
+fi
+
+if ! command -v claude >/dev/null 2>&1; then
+  echo "ERROR: 'claude' CLI not found on PATH. Install Claude Code or run interactively." >&2
+  exit 1
+fi
+
+claude -p "Auto-ingest: process every pending file listed by 'bash bin/process --list'. Follow CLAUDE.md §3 (auto-ingest protocol) exactly. Refresh affected folder pulses. Append decisions to wiki/decisions.md. Update wiki/index.md and wiki/log.md. Surface only the consolidated pulse summary as final output."
