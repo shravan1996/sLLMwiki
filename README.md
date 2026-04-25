@@ -100,7 +100,7 @@ fswatch -o "/path/to/LLM Wiki/raw" | xargs -n1 -I{} bash "/path/to/LLM Wiki/bin/
 
 ## Companion tools
 
-- **Obsidian** pointed at this folder — read the wiki on one side while Claude updates on the other. The graph view shows the shape of your knowledge.
+- **Obsidian** pointed at this folder, read the wiki on one side while Claude updates on the other. The graph view shows the shape of your knowledge.
 - **Obsidian Web Clipper** — convert articles to markdown directly into `raw/articles/`.
 - **git** — `git init` here for version history. Every Claude edit becomes a reviewable diff.
 - **[qmd](https://github.com/tobi/qmd)** — local BM25/vector search once the wiki passes ~100 pages.
